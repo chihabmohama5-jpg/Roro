@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحمة — كتابُ الحبِّ | شهاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ================= الأساسيات ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pink:#e91e63;
+  --deep:#c2185b;
+  --dark:#4a0d2b;
+  --gold:#d4af37;
+  --gold-light:#f3d98b;
+  --cream:#fff6f8;
+  --ink:#3a2a33;
+  --soft:#8a6a77;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:2;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ================= شريط التقدم ================= */
+.progress-bar{
+  position:fixed;top:0;right:0;height:4px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--pink),var(--deep));
+  z-index:999;transition:width .12s ease;
+  box-shadow:0 0 12px rgba(233,30,99,.6);
+}
+
+/* ================= القلوب المتطايرة ================= */
+.hearts-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;
+}
+.hearts-bg span{
+  position:absolute;bottom:-60px;
+  opacity:0;
+  animation:floatUp linear forwards;
+  filter:drop-shadow(0 0 8px rgba(233,30,99,.5));
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg) scale(.6);opacity:0}
+  10%{opacity:.85}
+  90%{opacity:.5}
+  100%{transform:translateY(-115vh) rotate(360deg) scale(1.1);opacity:0}
+}
+
+/* ================= الغلاف ================= */
+.cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 20px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 25%, #ff7a9c 0%, #c2185b 42%, #3d0a23 100%);
+  color:#fff;
+}
+.cover::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.15) 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 15%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,.12) 0 2px, transparent 3px);
+  background-size:220px 220px;opacity:.9;pointer-events:none;
+}
+.cover-inner{position:relative;z-index:4;max-width:900px}
+
+.cover-tag{
+  font-size:.95rem;letter-spacing:4px;color:var(--gold-light);
+  margin-bottom:22px;font-weight:500;
+  animation:fadeDown 1.2s ease both;
+}
+.cover h1{
+  font-family:'Amiri',serif;
+  font-size:clamp(3.5rem,12vw,7.5rem);
+  line-height:1.15;
+  font-weight:700;
+  background:linear-gradient(180deg,#fff 10%,#ffd9e5 55%,#f3d98b 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.45));
+  animation:fadeUp 1.4s ease both .2s;
+}
+.cover-sub{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.1rem,3.5vw,1.7rem);
+  color:#ffe6ee;margin-top:14px;
+  animation:fadeUp 1.4s ease both .5s;
+}
+.cover-line{
+  width:180px;height:2px;margin:26px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:grow 1.6s ease both .8s;
+}
+.cover-author{
+  font-size:1.05rem;color:#ffd9e5;letter-spacing:1px;
+  animation:fadeUp 1.4s ease both 1s;
+}
+.cover-author strong{color:var(--gold-light);font-weight:700}
+
+/* ================= القلوب ثلاثية الأبعاد ================= */
+.hearts-3d{
+  position:relative;width:100%;height:190px;margin:30px 0 10px;
+  perspective:900px;perspective-origin:50% 50%;
+}
+.h3d{
+  position:absolute;left:50%;top:50%;
+  font-size:90px;line-height:1;
+  color:#ff2e63;
+  text-shadow:
+    0 0 18px rgba(255,46,99,.95),
+    0 0 45px rgba(255,46,99,.75),
+    0 0 90px rgba(255,0,85,.55);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.h3d.h1{animation:beat3d 1.9s ease-in-out infinite;transform:translate(-50%,-50%)}
+.h3d.h2{
+  font-size:52px;color:#ffd0e0;left:26%;top:34%;
+  text-shadow:0 0 20px rgba(255,208,224,.9),0 0 50px rgba(233,30,99,.7);
+  animation:beat3d 2.4s ease-in-out infinite .4s;
+}
+.h3d.h3{
+  font-size:62px;color:#ffe9a8;left:74%;top:60%;
+  text-shadow:0 0 22px rgba(255,233,168,.9),0 0 60px rgba(212,175,55,.7);
+  animation:beat3d 2.1s ease-in-out infinite .8s;
+}
+@keyframes beat3d{
+  0%,100%{transform:translate(-50%,-50%) rotateY(-22deg) rotateX(8deg) scale(1)}
+  25%{transform:translate(-50%,-50%) rotateY(0deg) rotateX(0deg) scale(1.16)}
+  50%{transform:translate(-50%,-50%) rotateY(22deg) rotateX(-8deg) scale(1)}
+  75%{transform:translate(-50%,-50%) rotateY(0deg) rotateX(0deg) scale(1.1)}
+}
+
+.scroll-hint{
+  margin-top:34px;font-size:.9rem;color:#ffd9e5;letter-spacing:2px;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes grow{from{width:0;opacity:0}to{width:180px;opacity:1}}
+
+/* ================= عناصر عامة ================= */
+main{position:relative;z-index:2}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+.card{
+  background:#fff;
+  border-radius:26px;
+  padding:56px 48px;
+  margin:70px auto;
+  max-width:860px;
+  box-shadow:0 22px 60px rgba(194,24,91,.13),0 4px 14px rgba(194,24,91,.07);
+  border:1px solid rgba(233,30,99,.12);
+  position:relative;
+  opacity:0;transform:translateY(45px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.card.show{opacity:1;transform:translateY(0)}
+.card::before{
+  content:'';position:absolute;inset:11px;border-radius:19px;
+  border:1px solid rgba(212,175,55,.38);pointer-events:none;
+}
+
+h2.section-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.8rem,5vw,2.7rem);
+  color:var(--deep);
+  text-align:center;margin-bottom:10px;font-weight:700;
+}
+.badge{
+  display:block;width:fit-content;margin:0 auto 18px;
+  padding:6px 22px;border-radius:999px;
+  background:linear-gradient(135deg,var(--pink),var(--deep));
+  color:#fff;font-size:.82rem;letter-spacing:2px;font-weight:500;
+  box-shadow:0 8px 20px rgba(233,30,99,.35);
+}
+.badge.gold{
+  background:linear-gradient(135deg,#e6c25c,#b8860b);
+  box-shadow:0 8px 20px rgba(212,175,55,.4);
+}
+
+p{
+  font-size:1.08rem;color:#4a3942;
+  margin-bottom:18px;text-align:justify;
+}
+p.drop::first-letter{
+  font-family:'Amiri',serif;
+  font-size:3.4rem;float:right;line-height:.85;
+  color:var(--pink);margin:6px 0 0 10px;font-weight:700;
+}
+.hl{color:var(--deep);font-weight:700}
+.gold-txt{color:#b8860b;font-weight:700}
+
+/* فاصل */
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;margin:38px auto;max-width:320px;
+}
+.divider .line{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.8),transparent);
+}
+.divider .dot{
+  color:var(--pink);font-size:1.2rem;
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.35);opacity:1}}
+
+/* ================= الإهداء ================= */
+.dedication{
+  text-align:center;
+  background:linear-gradient(160deg,#fff8fb,#fff0f4);
+}
+.dedication .quote{
+  font-family:'Amiri',serif;font-size:clamp(1.25rem,4vw,1.75rem);
+  color:var(--deep);line-height:2.1;font-style:italic;
+}
+
+/* ================= الفهرس ================= */
+.toc-list{list-style:none;margin-top:26px}
+.toc-list li{margin-bottom:12px}
+.toc-list a{
+  display:flex;align-items:center;gap:16px;
+  text-decoration:none;color:var(--ink);
+  padding:15px 20px;border-radius:16px;
+  background:linear-gradient(135deg,#fff5f8,#ffeef3);
+  border:1px solid rgba(233,30,99,.13);
+  transition:.35s ease;font-weight:500;
+}
+.toc-list a:hover{
+  transform:translateX(-8px);
+  background:linear-gradient(135deg,#ffe4ec,#ffd6e2);
+  border-color:rgba(233,30,99,.35);
+  box-shadow:0 10px 26px rgba(233,30,99,.18);
+}
+.toc-num{
+  flex:0 0 38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-size:.9rem;font-weight:700;
+  background:linear-gradient(135deg,var(--pink),var(--deep));
+  color:#fff;box-shadow:0 5px 14px rgba(233,30,99,.35);
+}
+
+/* ================= بطاقة التعريف ================= */
+.profile-card{
+  background:linear-gradient(155deg,#4a0d2b,#8e1145 55%,#c2185b);
+  color:#fff;border:none;
+}
+.profile-card::before{border-color:rgba(243,217,139,.45)}
+.profile-card h2.section-title{color:#fff}
+.profile-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;margin-top:28px;
+}
+.p-item{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:18px 16px;text-align:center;
+  backdrop-filter:blur(6px);transition:.35s;
+}
+.p-item:hover{background:rgba(255,255,255,.17);transform:translateY(-5px)}
+.p-item .k{font-size:.8rem;color:var(--gold-light);letter-spacing:1px;margin-bottom:6px}
+.p-item .v{font-family:'Amiri',serif;font-size:1.2rem;font-weight:700}
+
+/* ================= الاقتباسات ================= */
+.pull-quote{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.15rem,3.6vw,1.5rem);
+  color:var(--deep);text-align:center;line-height:2;
+  padding:24px 18px;margin:30px 0;
+  border-top:1px solid rgba(212,175,55,.5);
+  border-bottom:1px solid rgba(212,175,55,.5);
+  background:linear-gradient(90deg,transparent,rgba(255,238,243,.9),transparent);
+  border-radius:8px;
+}
+
+/* ================= الخاتمة والتوقيع ================= */
+.final{
+  text-align:center;
+  background:linear-gradient(160deg,#fff8fb,#ffe9f0);
+}
+.signature{
+  margin-top:34px;font-family:'Amiri',serif;
+  font-size:1.6rem;color:var(--deep);font-weight:700;
+}
+.signature small{
+  display:block;font-family:'Tajawal',sans-serif;
+  font-size:.9rem;color:var(--soft);font-weight:400;margin-top:8px;letter-spacing:1px;
+}
+.rose-svg{display:block;margin:0 auto 24px;width:110px;height:110px;
+  filter:drop-shadow(0 10px 24px rgba(233,30,99,.3));
+  animation:sway 4s ease-in-out infinite;
+}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+footer{
+  text-align:center;padding:46px 20px 60px;
+  color:var(--soft);font-size:.9rem;
+  background:linear-gradient(180deg,transparent,rgba(233,30,99,.07));
+}
+footer .foot-heart{color:var(--pink);font-size:1.3rem}
+
+/* ================= استجابة الجوال ================= */
+@media(max-width:640px){
+  .card{padding:38px 24px;margin:44px 14px;border-radius:20px}
+  .card::before{inset:8px}
+  p{font-size:1rem;text-align:right}
+  .hearts-3d{height:150px}
+  .h3d{font-size:64px}
+  .h3d.h2{font-size:36px;left:18%}
+  .h3d.h3{font-size:44px;left:80%}
+  .toc-list a{padding:13px 14px;gap:12px;font-size:.95rem}
+}
+</style>
+</head>
+<body>
+
+<!-- شريط التقدم -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- طبقة القلوب المتطايرة -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<main>
+
+  <!-- ============ الغلاف ============ -->
+  <section class="cover">
+    <div class="cover-inner">
+      <div class="cover-tag">كِتَابُ الحُبِّ الأَوَّل</div>
+
+      <h1>رَحْمَة</h1>
+
+      <div class="cover-sub">حكايةُ قلبٍ كتبَها شهابُ بمدادِ روحِه</div>
+
+      <div class="cover-line"></div>
+
+      <!-- قلوب ثلاثية الأبعاد -->
+      <div class="hearts-3d">
+        <div class="h3d h1">❤</div>
+        <div class="h3d h2">❤</div>
+        <div class="h3d h3">❤</div>
+      </div>
+
+      <div class="cover-author">بقلمِ العاشقِ الصغير: <strong>شهاب</strong></div>
+
+      <div class="scroll-hint">↓ مرِّر لتقلِّب صفحاتِ القلب ↓</div>
+    </div>
+  </section>
+
+  <!-- ============ الإهداء ============ -->
+  <section class="card dedication">
+    <span class="badge gold">إهــداء</span>
+
+    <svg class="rose-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ff9cbd"/>
+          <stop offset="60%" stop-color="#e91e63"/>
+          <stop offset="100%" stop-color="#a01048"/>
+        </radialGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3fbf6a"/>
+          <stop offset="100%" stop-color="#1f7a41"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 96 C50 78, 50 68, 50 58" stroke="url(#lg)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M50 78 C38 74, 30 64, 30 56 C42 56, 48 64, 50 74 Z" fill="url(#lg)"/>
+      <path d="M50 70 C62 66, 70 56, 70 48 C58 48, 52 56, 50 66 Z" fill="url(#lg)"/>
+      <circle cx="50" cy="40" r="24" fill="url(#rg)"/>
+      <path d="M50 22 C60 26, 64 36, 60 46 C56 54, 44 54, 40 46 C36 36, 40 26, 50 22 Z" fill="none" stroke="#ffd0e0" stroke-width="1.6" opacity=".8"/>
+      <path d="M50 30 C56 33, 58 39, 55 44 C52 48, 45 47, 43 42 C41 36, 45 31, 50 30 Z" fill="none" stroke="#ffd0e0" stroke-width="1.4" opacity=".7"/>
+    </svg>
+
+    <p class="quote">
+      إلى التي لا يُكتبُ اسمُها إلا وتفتّحَ في القلبِ وردٌ،<br>
+      إلى <span class="hl">رحمة</span>…<br>
+      كلُّ حرفٍ في هذا الكتابِ لكِ، وكلُّ قلبٍ فيه قلبُكِ.
+    </p>
+  </section>
+
+  <!-- ============ المقدمة ============ -->
+  <section class="card">
+    <span class="badge">المُقَدِّمَة</span>
+    <h2 class="section-title">لماذا كتاب؟</h2>
+
+    <p class="drop">
+      بسمِ الله، وبسمِ الحبِّ الذي لا يُكتبُ إلا باسمِها… <span class="hl">رحمة</span>.
+      هذا ليس كتابًا بالمعنى الذي تعرفونه؛ لا دارَ نشرٍ تبنّته، ولا ناقدًا قرأه.
+      هو رسائلُ قلبٍ لم يجدْ غيرَ الورقِ صديقًا، فجمعتُها هنا وسمّيتُها كتابًا؛
+      لأنّ الحبَّ حين يكبرُ لا يبقى في الصدر، بل يطلبُ مدادًا وبياضًا وصفحات.
+    </p>
+
+    <p>
+      اسمي <span class="hl">شهاب</span>. وفي هذا الكتاب ستقرؤون عن فتاةٍ اسمها
+      <span class="gold-txt">رحمة</span>؛ اسمها وحده يكفي ليكون دعاءً.
+      وهي كما اسمها: رحمةٌ تمشي على قدمين، وطيبةٌ تسكنُ عينين.
+    </p>
+
+    <p>
+      لن أزعمُ أنّي شاعر، ولا أنّي كاتب؛ أنا فقط شابٌّ وُلد سنة
+      <span class="gold-txt">2005</span>، وأحبَّ فتاةً وُلدت سنة
+      <span class="gold-txt">2003</span>. نحن زميلانِ في الجامعة،
+      لكنَّ حكايتَنا لم تبدأ في ممرٍّ ولا في قاعة؛ بدأت في
+      <span class="hl">مكالمةٍ هاتفية</span>، حين احتاجتني…
+      ومن تلك الحاجةِ الصغيرةِ تلهَّبَ الحبُّ في قلبي.
+    </p>
+
+    <div class="divider"><span class="line"></span><span class="dot">♥</span><span class="line"></span></div>
+
+    <p style="text-align:center;font-family:'Amiri',serif;font-size:1.2rem;color:var(--deep)">
+      فاقرؤوا إن شئتم… أو لا تقرؤوا، فالحبُّ يُقرأُ بالقلبِ لا بالعين.
+    </p>
+  </section>
+
+  <!-- ============ الفهرس ============ -->
+  <section class="card">
+    <span class="badge gold">الفِهــرس</span>
+    <h2 class="section-title">محتوى الكتاب</h2>
+
+    <ul class="toc-list">
+      <li><a href="#profile"><span class="toc-num">٠</span> بطاقةُ رحمة… قبلَ الحكاية</a></li>
+      <li><a href="#ch1"><span class="toc-num">١</span> حين احتاجتني… فبدأَ الحبُّ من مكالمة</a></li>
+      <li><a href="#ch2"><span class="toc-num">٢</span> عينانِ عسليّتانِ بيضاويّتانِ</a></li>
+      <li><a href="#ch3"><span class="toc-num">٣</span> وجهٌ لطيفٌ وضحكةٌ تُنقذُ العالم</a></li>
+      <li><a href="#ch4"><span class="toc-num">٤</span> قلبٌ اسمُه رحمة</a></li>
+      <li><a href="#ch5"><span class="toc-num">٥</span> كيف عرفتُ أنّي أحبُّها</a></li>
+      <li><a href="#ch6"><span class="toc-num">٦</span> وعدٌ… وطريقٌ إلى المستقبل</a></li>
+      <li><a href="#end"><span class="toc-num">٧</span> الخاتمة والتوقيع</a></li>
+    </ul>
+  </section>
+
+  <!-- ============ بطاقة التعريف ============ -->
+  <section class="card profile-card" id="profile">
+    <span class="badge gold">البطاقة الأولى</span>
+    <h2 class="section-title">رحمة… في سطور</h2>
+    <p style="text-align:center;color:#ffe6ee">
+      قبل أن تبدأ الحكاية، دعوا الحكايةَ تُعرِّفُ ببطلتها…
+    </p>
+
+    <div class="profile-grid">
+      <div class="p-item"><div class="k">الاسم</div><div class="v">رحمة</div></div>
+      <div class="p-item"><div class="k">سنة الميلاد</div><div class="v">2003</div></div>
+      <div class="p-item"><div class="k">الموطن</div><div class="v">نِصاب</div></div>
+      <div class="p-item"><div class="k">العينان</div><div class="v">عسليّتانِ بيضاويّتانِ</div></div>
+      <div class="p-item"><div class="k">الوجه</div><div class="v">جميلٌ لطيف</div></div>
+      <div class="p-item"><div class="k">القلب</div><div class="v">طيّبٌ محبوب</div></div>
+      <div class="p-item"><div class="k">مكان اللقاء</div><div class="v">الهاتف — بحثًا عن طابعة</div></div>
+      <div class="p-item"><div class="k">كاتبُ الحكاية</div><div class="v">شهاب</div></div>
+    </div>
+  </section>
+
+  <!-- ============ الفصل الأول ============ -->
+  <section class="card" id="ch1">
+    <span class="badge">الفصل الأول</span>
+    <h2 class="section-title">حين احتاجتني… فبدأَ الحبُّ من مكالمة</h2>
+
+    <p class="drop">
+      لم تبدأ حكايتي مع رحمة في ممرٍّ من ممرّاتِ الجامعة، ولا في قاعةِ محاضراتٍ
+      يجلسُ فيها الطلابُ صفًّا خلفَ صف. بدأت بشكلٍ لا يخطرُ على بالِ أحد:
+      <span class="hl">بمكالمةٍ هاتفية</span>. كانت رحمةُ تبحثُ عن نوعٍ من
+      <span class="gold-txt">الطابعات</span>، ولم تجدْ من يُعينُها في أمرها،
+      فاحتاجتني… وأنا، بلا ترددٍ ولا حسابٍ للعواقب، مددتُ لها يدَ المساعدة.
+    </p>
+
+    <p>
+      يومَها لم أكنْ أعلمُ أنّي لا أساعدُ فتاةً في إيجادِ طابعة، بل أفتحُ
+      بابًا في قلبي لم يُفتحْ قبلاً. أنهيتُ لها ما احتاجت، ثم شكرتني شكرًا
+      بسيطًا، وانتهت المكالمة… أو هكذا ظننت.
+    </p>
+
+    <div class="divider"><span class="line"></span><span class="dot">♥</span><span class="line"></span></div>
+
+    <p>
+      لكنّ الهاتفَ لم يسكتْ بعدها. عادت المكالماتُ، ثم صارت المكالمةُ عادةً،
+      والعادةُ حاجةً، والحاجةُ… حياة. كنّا نتكلّمُ في كلِّ شيءٍ وفي لا شيء؛
+      في الطابعةِ أولًا، ثم في الدراسةِ، ثم في أحلامِنا الصغيرة،
+      ثم في أشياءَ لا معنى لها إلا أنّها منّا.
+    </p>
+
+    <p>
+      وكنتُ أُنهي المكالمةَ وأنا أعدُّ الساعاتَ حتى تعود.
+      صوتُها صارَ أجملَ من كلِّ ما أسمع، وضحكتُها صارتْ علامةً على أنّ يومي
+      سيكونُ جميلًا. شيئًا فشيئًا، كنتُ أشعرُ أنّ قلبي يشتعلُ ببطءٍ لطيف،
+      حتى <span class="hl">تلهَّبَ الحبُّ</span> فيه ولم يبقَ منه مخرج.
+    </p>
+
+    <div class="pull-quote">
+      «بدأت الحكايةُ بطابعةٍ لم أعرفْ كيف أختارُها،<br>فاخترتُها… واخترتُ معها قلبي.»
+    </div>
+
+    <p>
+      لم أتجرّأْ في البدايةِ أن أسمّيَ ما أشعرُ به. أنا شهاب، الشابُّ الذي
+      يضحكُ مع الجميعِ ولا يرتبكُ أمامَ أحد، وجدتُ نفسي أُخفِضُ صوتي في المكالمةِ
+      كي لا يسمعَ أحدٌ خفقاتِ قلبي. لكنّي، ومع كلِّ مكالمةٍ جديدة، كنتُ أتأكّدُ
+      أنّ ما بيننا ليس صداقةً عابرة؛ إنّه شيءٌ أكبرُ من أن يُقالَ في عجالة.
+    </p>
+
+    <p>
+      وما زلتُ أؤمنُ أنّ تلك المكالمةَ لم تكن صدفة؛ فالصدفةُ لا تُتقنُ هذا الجمال.
+    </p>
+  </section>
+
+  <!-- ============ الفصل الثاني ============ -->
+  <section class="card" id="ch2">
+    <span class="badge">الفصل الثاني</span>
+    <h2 class="section-title">عينانِ عسليّتانِ بيضاويّتانِ</h2>
+
+    <p class="drop">
+      لو سألتموني ما أجملُ ما في رحمة، لَما عرفتُ من أين أبدأ؛ فهي جميلةٌ من
+      أوّلِ خصلةِ شعرٍ إلى آخرِ خطوة. لكنّي أصدقُكم: عيناها هي التي سبقت كلَّ شيء
+      إلى قلبي. <span class="hl">عينانِ عسليّتانِ بيضاويّتانِ</span>، فيهما من السحرِ
+      ما ليسَ في القصائد، ومن الدفءِ ما ليسَ في الشتاءِ القارس.
+    </p>
+
+    <p>
+      إذا نظرتِ إليها رأيتِ فيهما صفاءَ ماءٍ لم تعبثْ به يد، وهدوءَ ليلٍ لم يقطعه صوت.
+      بياضُهما نقيٌّ كنورِ الفجر، وعسليّتُهما دافئةٌ كأنّها تحفظُ أسرارَ القلبِ كلَّها.
+      وحين تُطرفُ بعينيها خجلًا، يخفقُ قلبي خفقةً يعرفُها كلُّ من أحبَّ يومًا.
+    </p>
+
+    <div class="divider"><span class="line"></span><span class="dot">♥</span><span class="line"></span></div>
+
+    <p>
+      وأنا رجلٌ لا أُحبُّ المبالغة، لكنّي أقسمُ أنّي رأيتُ في عينيها أشياءَ لا تُرى:
+      رأيتُ فيها أمًّا حنونًا في المستقبل، وزوجةً تُدفئُ البيتَ بصوتها،
+      وصديقةً لا تُخفي عنك همًّا ولا فرحًا. رأيتُ فيها بيتًا… وأنا كنتُ أبحثُ عن بيت.
+    </p>
+
+    <p>
+      وكلّما حدّثتني في الهاتف، كنتُ أُصغي إلى صوتها وأنا أتخيّلُ عينيها، فأنسى ما قالته،
+      وأتذكّرُ فقط أنّي كنتُ أسعدَ إنسانٍ في تلك اللحظة.
+    </p>
+  </section>
+
+  <!-- ============ الفصل الثالث ============ -->
+  <section class="card" id="ch3">
+    <span class="badge">الفصل الثالث</span>
+    <h2 class="section-title">وجهٌ لطيفٌ وضحكةٌ تُنقذُ العالم</h2>
+
+    <p class="drop">
+      <span class="hl">جميلةُ الوجه، لطيفةُ الطبع</span>؛ هكذا يُختصرُ وصفُها في كلمتين،
+      لكنّ الكلمتين لا تكفيان. فوجهُها ليس جميلًا فقط، بل مريحٌ للنظر؛
+      من النوعِ الذي يجعلكَ تنسى تعبَكَ لمجردِ أن رأيته في نهايةِ يومٍ طويل.
+    </p>
+
+    <p>
+      وحين تضحك… آه، حين تضحك! كأنّ ضحكتَها اتفاقٌ سريٌّ بينها وبين الفرح.
+      تبدأُ خفيفةً كأنّها خجل، ثم تكبرُ حتى تملأَ المكان، فيضحكُ من حولها
+      دون أن يعرفوا السبب. وأنا أولُ الضاحكين، لا لشيءٍ سوى أنّي أراكِ سعيدة.
+    </p>
+
+    <div class="pull-quote">
+      «لستِ جميلةً فقط… أنتِ الراحةُ نفسُها حين تظهرُ في وجهٍ واحد.»
+    </div>
+
+    <p>
+      ولطفُها ليس تمثيلًا ولا مجاملة؛ هو طبعٌ يسكنُ فيها.
+      تسألُ عنك قبل أن تسألَ عن نفسها، وتعتذرُ إن أخطأتْ قبل أن يُعاتبَها أحد،
+      وتحفظُ لكَ سرًّا كما لو أنّها خزنةٌ لا تُفتح.
+      وأنا… أنا أُحبُّ هذا كله، وأحبُّها أكثرَ حين تكونُ لطيفةً وهي غاضبة.
+    </p>
+  </section>
+
+  <!-- ============ الفصل الرابع ============ -->
+  <section class="card" id="ch4">
+    <span class="badge">الفصل الرابع</span>
+    <h2 class="section-title">قلبٌ اسمُه رحمة</h2>
+
+    <p class="drop">
+      هناك أشياءُ لا تُشترى بالمال، ولا تُصنعُ بالكلام؛ منها أن تجدَ إنسانًا
+      يحبُّه الناسُ دون أن يطلبَ حبَّهم. ورحمةُ من هؤلاء.
+      <span class="hl">محبوبة</span> بين أهلها وصديقاتها وزملائها،
+      وحين تغيبُ عن مكانٍ يغيبُ معها شيءٌ لا يُسمّى.
+    </p>
+
+    <p>
+      رأيتُها مرةً تُساعدُ طالبةً لا تعرفها، ومرةً تُواسي صديقةً تبكي،
+      ومرةً تُضحكُ من كان حزينًا وهي نفسُها متعبة.
+      وقتها فهمتُ أنّ الجمالَ الحقيقيَّ ليس في الوجهِ فقط، بل في القلبِ الذي
+      يتعبُ من أجلِ الآخرين ولا يشكو.
+    </p>
+
+    <div class="divider"><span class="line"></span><span class="dot">♥</span><span class="line"></span></div>
+
+    <p>
+      وهي أيضًا… <span class="gold-txt">تُحبُّني</span>.
+      أكتبُها وأنا ما زلتُ لا أصدّق. تقولُ لي كلماتٌ صغيرةً لا يعرفُ قيمتَها
+      إلا من كان قلبُه ظامئًا، فتشربُ من كلامِها كما تشربُ الأرضُ من المطر.
+      تحبُّني وأنا شهاب؛ لا ملكًا ولا بطلًا، مجرّدَ شابٍّ وُلد سنة 2005،
+      يحاولُ أن يكونَ جديرًا بفتاةٍ وُلدت سنة 2003.
+    </p>
+
+    <p>
+      والحبُّ بيننا ليسَ كلامًا في الهاتفِ فقط؛ هو اهتمامٌ في التفاصيل،
+      وذكرٌ في الدعاء، وثقةٌ تُبنى حجرًا فوق حجر.
+    </p>
+  </section>
+
+  <!-- ============ الفصل الخامس ============ -->
+  <section class="card" id="ch5">
+    <span class="badge">الفصل الخامس</span>
+    <h2 class="section-title">كيف عرفتُ أنّي أحبُّها</h2>
+
+    <p class="drop">
+      الحبُّ لا يأتي بجرسِ إنذار؛ يأتي بهدوء، ويستقرُّ في القلبِ كالضيوفِ الكرام،
+      ثم يفتحُ النوافذَ كلَّها. أنا لم أعرفْ أنني أحبُّ رحمة في يومٍ محدّد،
+      لكنّي عرفتُ حين لاحظتُ أنّي أُعِدُّ وقتَ المكالمةِ كما يُعَدُّ موعدٌ غالٍ،
+      وأنّي أعيدُ قراءةَ رسائلها أكثرَ من مرة، وأنّي أبتسمُ وحدي كالمجانين
+      كلّما تذكّرتُ ضحكتَها.
+    </p>
+
+    <p>
+      عرفتُ حين مرضتُ مرةً، فكان أولَ ما فكّرتُ فيه ليس الدواءَ ولا الراحة،
+      بل: «هل ستقلقُ عليّ؟». وعرفتُ حين فرحتُ بنجاحٍ صغير،
+      فلم أشتهِ أن يشاركني فيه أحدٌ قبلها.
+    </p>
+
+    <div class="pull-quote">
+      «الحبُّ أن تصيرَ أخبارُ إنسانٍ واحدٍ هي كلُّ أخبارِكَ.»
+    </div>
+
+    <p>
+      وحين اعترفتُ لها، لم أُلقِ خطبةً ولا قصيدة؛ قلتُ بصدقٍ وارتباك:
+      «رحمة… أنا أحبُّكِ، ولستُ أعرفُ كيف يُقالُ هذا الكلام، لكنّي أعرفُ أنّي
+      لا أُريدُ أن أُكملَ حياتي دون أن تكوني فيها».
+      وابتسمتْ… ابتسامةً كافيةً لتردَّ على كلِّ سؤالٍ في قلبي.
+    </p>
+
+    <p>
+      ومن يومها، صارَ اسمُها في فمي أسهلَ من اسمي، وصارَ ذكرُها في صلاتي
+      أصدقَ الدعواتِ التي لا أقولُها بصوتٍ عالٍ.
+    </p>
+  </section>
+
+  <!-- ============ الفصل السادس ============ -->
+  <section class="card" id="ch6">
+    <span class="badge">الفصل السادس</span>
+    <h2 class="section-title">وعدٌ… وطريقٌ إلى المستقبل</h2>
+
+    <p class="drop">
+      أنا لا أكتبُ هذا الكتابَ لأقولَ إنّي أحبُّ رحمة فقط؛ أنا أكتبُه لأقولَ
+      إنّي أُريدُ أن أُكملَ الطريقَ معها. الحبُّ الحقيقيُّ ليس كلمةً تُقال في لحظة،
+      بل وعدٌ يُثبتُ نفسَه في كلِّ صباح.
+    </p>
+
+    <p>
+      أعدُكِ يا رحمة أنّي سأحفظُ اسمكِ كما يحفظُ القلبُ نبضَه؛
+      سأكونُ سندَكِ حين تتعبين، وفرحَكِ حين تنجحين، ويدَكِ حين تخافين.
+      وأعدُكِ أنّي لن أُحبَّكِ في الأيامِ الجميلة فقط، بل في الأيامِ التي
+      تُشبهُ الغيوم.
+    </p>
+
+    <div class="divider"><span class="line"></span><span class="dot">♥</span><span class="line"></span></div>
+
+    <p>
+      أنا ابنُ 2005، وأنتِ ابنةُ 2003؛ سنتانِ من الفارقِ لن تكونا يومًا
+      أكثرَ من رقمٍ صغير، أمامَ قلبٍ يعرفُ كيف يحبُّ ولا يحسبُ العمرَ بالسنوات،
+      بل بالدقّاتِ التي خفقَ فيها.
+    </p>
+
+    <p>
+      ويا رحمة، يا من نِصابُ بلدٌ لكِ، وأنا بلدٌ لكِ:
+      إن كان في العمرِ بقيّة، فسأقضيها أُشاهدُكِ تكبرين، وتكبرُ معكِ حكايتُنا
+      حتى تصيرَ قصّةً يرويها غيرُنا.
+    </p>
+  </section>
+
+  <!-- ============ الخاتمة ============ -->
+  <section class="card final" id="end">
+    <span class="badge gold">الخَاتِمَة</span>
+    <h2 class="section-title">إلى آخرِ صفحة… وإلى ما بعدها</h2>
+
+    <p>
+      وصلنا إلى آخرِ صفحةٍ في هذا الكتاب، لكنّنا لم نصلْ إلى آخرِ الحكاية؛
+      فالحكاياتُ التي يكتبُها القلبُ لا تنتهي عند غلافٍ ولا عند فاصلة.
+      بقيَ فيها الكثير: أيامٌ لم نعشها بعد، وضحكاتٌ لم نُطلقها،
+      وأحلامٌ ما زالت في الطريق إلينا.
+    </p>
+
+    <p>
+      وكلُّ ما أُريدُ أن يبقى في ذاكرتِكِ من هذا الكتاب جملةٌ واحدة:
+      أنّ هناك شابًّا اسمُه <span class="hl">شهاب</span>،
+      أحبَّ فتاةً اسمُها <span class="hl">رحمة</span>،
+      أحبَّها بصدقٍ لا يعرفُ التصنّع، وحفظَ اسمها في قلبه كما يُحفظُ الأثرُ في الحجر.
+    </p>
+
+    <div class="pull-quote">
+      «رحمة… أنتِ لستِ فصلًا في حياتي،<br>أنتِ الكتابُ كلُّه.»
+    </div>
+
+    <div class="signature">
+      شهاب
+      <small>كاتبُ هذه الصفحات… وعاشقُها الأول</small>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-heart">♥</div>
+    <p style="margin-top:10px">كُتِبَ هذا الكتابُ بحبٍّ… لرحمة، من شهاب.</p>
+  </footer>
+
+</main>
+
+<script>
+/* ============ شريط التقدم ============ */
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = scrolled + '%';
+});
+
+/* ============ القلوب المتطايرة ============ */
+const bg = document.getElementById('heartsBg');
+const symbols = ['❤️','💗','💕','💖','💞','🌹','✨'];
+function createHeart(){
+  const el = document.createElement('span');
+  el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  const size = 12 + Math.random()*24;
+  el.style.fontSize = size + 'px';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDuration = (9 + Math.random()*9) + 's';
+  el.style.opacity = 0;
+  bg.appendChild(el);
+  setTimeout(()=> el.remove(), 19000);
+}
+setInterval(createHeart, 850);
+for(let i=0;i<8;i++) setTimeout(createHeart, i*300);
+
+/* ============ ظهور البطاقات عند التمرير ============ */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+</script>
+
+</body>
+</html>
